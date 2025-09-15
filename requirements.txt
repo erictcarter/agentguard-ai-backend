@@ -3,7 +3,14 @@ nemoguardrails==0.8.1
 garak==0.9.0.11.post1
 
 # LLM and ML Libraries
-
+# The following large ML libraries are commented out due to potential memory constraints during installation in limited environments.
+# Please uncomment them and install separately if you have sufficient resources on your local machine.
+# transformers==4.44.2
+# torch==2.4.1
+# accelerate==0.34.2
+# datasets==2.21.0
+# peft==0.12.0
+# trl==0.10.1
 
 # Web Framework and API
 flask==3.0.3
@@ -22,16 +29,17 @@ prometheus-client==0.20.0
 structlog==23.2.0
 
 # Security and Authentication
-cryptography==41.0.8
+cryptography # Removed version constraint for broader compatibility
 pyjwt==2.8.0
 
 # Data Processing
 pandas==2.1.4
-numpy==1.24.4
+numpy>=1.26.1 # Updated for garak compatibility
 scikit-learn==1.3.2
 
 # Configuration and Environment
 pydantic==2.5.2
+pydantic-settings
 python-dotenv==1.0.0
 pyyaml==6.0.1
 

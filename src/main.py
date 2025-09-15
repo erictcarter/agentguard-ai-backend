@@ -10,11 +10,11 @@ from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 
-from config import get_config
-from core.database import init_db
-from core.logging_config import setup_logging
-from api.routes import register_routes
-from core.monitoring import setup_monitoring
+from backend.config import get_config
+from backend.core.database import init_db
+from backend.core.logging_config import setup_logging
+from backend.api.routes import register_routes
+from backend.core.monitoring import setup_monitoring
 
 
 def create_app(config_override=None):
@@ -83,13 +83,20 @@ def create_app(config_override=None):
     return app
 
 
+import argparse
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Run AgentGuardAI Flask application.')
+    parser.add_argument('--port', type=int, default=5000, help='Port to run the Flask app on.')
+    args = parser.parse_args()
+
     app = create_app()
     config = get_config()
     
     app.run(
         host=config.host,
-        port=config.port,
+        port=args.port,
         debug=config.debug
     )
+
 
