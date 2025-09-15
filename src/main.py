@@ -10,11 +10,12 @@ from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 
-from backend.config import get_config
-from backend.core.database import init_db
-from backend.core.logging_config import setup_logging
-from backend.api.routes import register_routes
-from backend.core.monitoring import setup_monitoring
+# Corrected imports for deployment environment
+import config
+from core.database import init_db
+from core.logging_config import setup_logging
+from api.routes import register_routes
+from core.monitoring import setup_monitoring
 
 
 def create_app(config_override=None):
@@ -22,24 +23,24 @@ def create_app(config_override=None):
     app = Flask(__name__)
     
     # Load configuration
-    config = get_config()
+    cfg = config.get_config()
     if config_override:
-        config.update(config_override)
+        cfg.update(config_override)
     
     # Configure Flask app
-    app.config['SECRET_KEY'] = config.security.secret_key
-    app.config['SQLALCHEMY_DATABASE_URI'] = config.database.url
-    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-    app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
-        'pool_size': config.database.pool_size,
-        'max_overflow': config.database.max_overflow,
-        'echo': config.database.echo
+    app.config["SECRET_KEY"] = cfg.security.secret_key
+    app.config["SQLALCHEMY_DATABASE_URI"] = cfg.database.url
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+        "pool_size": cfg.database.pool_size,
+        "max_overflow": cfg.database.max_overflow,
+        "echo": cfg.database.echo
     }
     
     # Setup logging
-    setup_logging(config.monitoring.log_level)
+    setup_logging(cfg.monitoring.log_level)
     logger = logging.getLogger(__name__)
-    logger.info(f"Starting AgentGuardAI in {config.environment} mode")
+    logger.info(f"Starting AgentGuardAI in {cfg.environment} mode")
     
     # Enable CORS
     CORS(app, origins="*")
@@ -49,24 +50,24 @@ def create_app(config_override=None):
     migrate = Migrate(app, db)
     
     # Setup monitoring
-    if config.monitoring.enable_metrics:
+    if cfg.monitoring.enable_metrics:
         setup_monitoring(app)
     
     # Register API routes
     register_routes(app)
     
     # Health check endpoint
-    @app.route('/health')
+    @app.route("/health")
     def health_check():
         return jsonify({
             "status": "healthy",
-            "environment": config.environment,
+            "environment": cfg.environment,
             "version": "1.0.0",
             "components": {
                 "database": "connected",
                 "guardrails": "enabled",
                 "evaluation": "enabled",
-                "monitoring": config.monitoring.enable_metrics
+                "monitoring": cfg.monitoring.enable_metrics
             }
         })
     
@@ -85,18 +86,18 @@ def create_app(config_override=None):
 
 import argparse
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Run AgentGuardAI Flask application.')
-    parser.add_argument('--port', type=int, default=5000, help='Port to run the Flask app on.')
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Run AgentGuardAI Flask application.")
+    parser.add_argument("--port", type=int, default=5000, help="Port to run the Flask app on.")
     args = parser.parse_args()
 
     app = create_app()
-    config = get_config()
+    cfg = config.get_config()
     
     app.run(
-        host=config.host,
+        host=cfg.host,
         port=args.port,
-        debug=config.debug
+        debug=cfg.debug
     )
 
 
