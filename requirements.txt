@@ -1,6 +1,6 @@
 # Core AI Safety Framework
-nemoguardrails==0.8.1
-garak==0.9.0.11.post1
+# nemoguardrails==0.8.1 # Removed for lite deployment
+# garak==0.9.0.11.post1 # Removed for lite deployment
 
 # LLM and ML Libraries
 # The following large ML libraries are commented out due to potential memory constraints during installation in limited environments.
