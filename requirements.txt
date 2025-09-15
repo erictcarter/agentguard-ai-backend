@@ -1,8 +1,8 @@
 # Core AI Safety Framework
-
+nemoguardrails==0.8.1
+garak==0.9.0.11.post1
 
 # LLM and ML Libraries
-
 
 
 # Web Framework and API
@@ -22,12 +22,12 @@ prometheus-client==0.20.0
 structlog==23.2.0
 
 # Security and Authentication
-cryptography
+cryptography==41.0.8
 pyjwt==2.8.0
 
 # Data Processing
 pandas==2.1.4
-numpy>=1.26.1
+numpy==1.24.4
 scikit-learn==1.3.2
 
 # Configuration and Environment
@@ -43,4 +43,5 @@ pytest-cov==4.1.0
 black==23.12.1
 flake8==6.1.0
 mypy==1.8.0
+
 
