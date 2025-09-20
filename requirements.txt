@@ -33,3 +33,7 @@ mypy==1.8.0
 
 requests
 
+
+
+pydantic
+pydantic-settings
