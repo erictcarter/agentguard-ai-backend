@@ -19,7 +19,6 @@ cryptography
 pyjwt==2.8.0
 
 # Configuration and Environment
-pydantic==2.5.2
 python-dotenv==1.0.0
 pyyaml==6.0.1
 
@@ -34,9 +33,3 @@ mypy==1.8.0
 
 requests
 
-
-
-pydantic-settings
-
-
-pydantic-core
