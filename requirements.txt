@@ -37,3 +37,6 @@ requests
 
 
 pydantic-settings
+
+
+pydantic-core
