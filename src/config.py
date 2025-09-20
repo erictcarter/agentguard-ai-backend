@@ -85,6 +85,7 @@ class AppConfig(BaseSettings):
     host: str = Field(default="0.0.0.0", env="HOST")
     port: int = Field(default=5000, env="PORT")
     workers: int = Field(default=4, env="WORKERS")
+    guardrails_service_url: Optional[str] = Field(default=None, env="GUARDRAILS_SERVICE_URL")
     
     # Component configurations
     database: DatabaseConfig = DatabaseConfig()
