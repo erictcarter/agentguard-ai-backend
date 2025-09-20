@@ -1,6 +1,12 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import os
+import sys
+
+# Add the vendor directory to sys.path
+vendor_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vendor')
+sys.path.insert(0, vendor_path)
+
 import requests
 from .config import get_config
 
